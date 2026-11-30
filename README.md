@@ -50,54 +50,9 @@ The end-to-end execution flow moves data across four main operational stages:
 
 <img width="975" height="437" alt="image" src="https://github.com/user-attachments/assets/d8939724-ee42-4504-8f60-0dc72b23b85c" />
 
-**S3 Folder Structure & IAM Role Configuration**
-
-**1. Amazon S3 Folder Structure**
+**S3 Folder Structure**
 
 The pipeline organizes data across five Amazon S3 buckets covering raw CSV landing feeds, Bronze Delta tables, incremental watermark tracking, Redshift temporary staging buffers, and Gold business reports.
-
-
-s3://clientsourcedata/                       #Source CSV landing bucket (8 department folders)
-├── appointments/
-│   └── year=2026/
-│       └── month=11/
-│           ├── day=dd/
-│           └── day=dd/
-├── billing/
-├── branches/
-├── doctors/
-├── labreports/
-├── patients/
-├── prescriptions/
-└── surgeries/
-
-s3://extractjobbronzebucket/                    #Bronze Delta Lake bucket (8 entity folders)
-├── appointmentsbronze/
-├── billingbronze/
-├── branchesbronze/
-├── doctorsbronze/
-├── labreportsbronze/
-├── patientsbronze/
-├── prescriptionsbronze/
-└── surgeriesbronze/
-
-s3://jobwatermark/                        #Bronze & Silver incremental watermark (Delta table)
-├── _delta_log/
-└── part-00000-...-.snappy.parquet
-
-s3://s3tempdir/                  #Temporary S3 staging folders for Redshift JDBC/COPY writes
-├── apptempdir/
-├── billtempdir/
-├── branchtempdir/
-├── docttempdir/
-├── labtempdir/
-├── pattempdir/
-├── presctempdir/
-└── surtempdir/
-
-s3://businessdailyreports/                          # Gold reporting output bucket
-└── daily_report_yyyy-mm-dd hh:mm:ss.000000.csv
-
 
 **Bucket & Partition Summary**
 
